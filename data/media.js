@@ -485,5 +485,14 @@ window.BYRDS.media = {
  },
  "songs-from-the-kitchen": {
   "cover": "covers/songs-from-the-kitchen.jpg"
+ },
+ "fanfare-for-2": {
+  "apple": "https://music.apple.com/us/album/fanfare-for-2/513131287"
+ },
+ "not-quite-5": {
+  "apple": "https://music.apple.com/us/album/not-quite-5/1823523120"
+ },
+ "hillbilly-zen": {
+  "apple": "https://music.apple.com/us/album/hillbilly-zen-with-gene-parsons/686053298"
  }
 };

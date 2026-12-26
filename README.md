@@ -1,24 +1,14 @@
 # Byrdmaniax
 
-A personal, offline catalogue of The Byrds and every studio album made by the people who flew with them.
+A personal catalogue of studio albums by The Byrds and their members.
 
-It covers the band's eleven members. That's the ten who were officially in The Byrds between 1964 and 1973, plus Gram Parsons. McGuinn has always called Gram a hired sideman, but he was announced, photographed and toured as a Byrd, so he's in.
+It follows eleven musicians from the band's 1964–1973 line-ups, including Gram Parsons, who toured with The Byrds and helped shape `Sweetheart of the Rodeo`.
 
-For each of those eleven people, the catalogue follows their studio albums across their careers: The Byrds, their solo records, and every band they belonged to. So it includes CSN, CSNY, Crosby & Nash, the Flying Burrito Brothers, Manassas, the Desert Rose Band, Firefall and more. It leaves out acts with no Byrd as a member, such as the Stills–Young Band. It also leaves out live albums and compilations.
-
-## Running it
-
-Open `index.html` in any browser:
-
-```bash
-open index.html
-```
-
-You don't need a server, a build step or an internet connection. Everything is plain HTML, CSS and JavaScript loaded straight from disk.
+The catalogue includes Byrds albums, solo records and studio work with other bands, including CSN, CSNY, Crosby & Nash, the Flying Burrito Brothers, Manassas, the Desert Rose Band and Firefall. It focuses on acts with a Byrd in the line-up and includes selected archival studio releases.
 
 ## Privacy
 
-The site has no analytics and no cookies. It doesn't use `localStorage`, and it makes no network requests while you browse. Cover images are stored in the project, not loaded from other sites. The only time anything goes out to the internet is when you click an **Apple Music** or **Discogs** button on an album page, which opens that site in a new tab.
+The catalogue code uses no analytics, cookies, or browser storage. **Apple Music** and **Discogs** links open those services in a new tab.
 
 ## What's in it
 
@@ -26,7 +16,7 @@ The site has no analytics and no cookies. It doesn't use `localStorage`, and it 
 - **Member pages.** Each has a bio, key facts, the bands they were in with years, their studio albums grouped by band, and their guest spots on other albums in the catalogue.
 - **Albums.** You can filter by any combination of Byrds, by decade or by act. Pick two or more Byrds to see the albums they made together, and tick "Include guest spots" to count guest appearances too.
 - **Bands.** Every act in the catalogue, with coloured dots showing which Byrds played in it.
-- **Timeline.** Each Byrd's studio albums plotted across six decades. Hover over an act in the legend to highlight it everywhere it appears.
+- **Timeline.** Each Byrd's studio albums plotted by release year. Hover over or focus an act in the legend to highlight its albums.
 - **Home.** A chart of who was in the band when from 1964 to 1973, a "drop the needle" random-song card, and a shelf of the twelve Byrds albums.
 - **Search.** Press `/` to search songs, songwriters, albums, people and session musicians.
 
@@ -41,13 +31,13 @@ data/byrds.js       The Byrds' 12 studio albums
 data/mcguinn-clark.js            McGuinn and Gene Clark solo work, Dillard & Clark, McGuinn, Clark & Hillman
 data/crosby.js                   Crosby solo, CSN, CSNY, Crosby & Nash, CPR
 data/hillman.js                  Hillman solo, Manassas, SHF, Desert Rose Band, Hillman & Pedersen, and others
-data/parsons-white-fbb.js        Gram Parsons, Flying Burrito Brothers, Kentucky Colonels, Muleskinner, Gene Parsons
+data/parsons-white-fbb.js        Gram Parsons, Flying Burrito Brothers, Kentucky Colonels, Muleskinner, Gene Parsons, Parsons Green
 data/battin-clarke-kelley-york.js  Skip Battin, NRPS, Firefall, Rising Sons, John York
 data/media.js       Cover image paths and Apple Music / Discogs links for each album
-covers/             Locally stored album artwork, one file per album id
+covers/             Album artwork served with the site
 ```
 
-Each data file is a plain script that adds to a shared `window.BYRDS` object, which is why the site works straight from disk.
+Each data script adds entries to the shared `window.BYRDS` object.
 
 ## Editing the data
 
@@ -70,3 +60,10 @@ The album data was compiled mostly from Wikipedia, MusicBrainz and AllMusic, wit
 Where sources disagreed, the album page says so in a "Liner note" box.
 
 Where no real cover was found, the album shows a generated pattern instead. Where no exact Apple Music or Discogs match was found, its button runs a search on that site instead.
+
+Selected references for the line-up, biography and discography corrections:
+
+- The [Rock & Roll Hall of Fame’s Gram Parsons profile](https://rockhall.com/inductees/gram-parsons/) and [Gram Parsons estate timeline](https://gramparsons.com/index.php?page=timeline) cover Parsons’ induction and early bands. The [National Park Service history of Joshua Tree](https://www.govinfo.gov/content/pkg/GOVPUB-I29-PURL-gpo58677/pdf/GOVPUB-I29-PURL-gpo58677.pdf#page=208) covers the aftermath of his death.
+- The [Clarence White biography](https://www.burritobrother.com/byrds.htm) and [history of the late Byrds](https://en.wikipedia.org/wiki/The_Byrds#Later_The_Byrds_(1968–1973)) cover the touring line-ups. The [Smithsonian Folkways notes for Pete Seeger](https://folkways-media.si.edu/docs/folkways/artwork/SFW40111.pdf#page=4) and the [Association for Cultural Equity notes](https://www.culturalequity.org/sites/default/files/2022-02/POPULAR%20SONGBOOK%20booklet.pdf#page=5) document selected Byrds track credits.
+- [Meridian Green’s discography](https://meridiangreen.com/music/) and the [Fledg’ling edition credits](https://www.mainlynorfolk.info/folk/records/juliandawson.html) document Gene Parsons’ collaborations. [Global Recording Artists](https://www.gragroup.com/artists/johnyork.html), [Yukiko Matsuyama’s discography](https://yukikomatsuyama.bandcamp.com/album/creme-brulee) and [John York’s 2025 release listing](https://music.apple.com/us/album/not-quite-5/1823523120) document York’s releases.
+- The Discography of Bluegrass Sound Recordings lists the original LPs for [Down Home Praise](https://www.ibiblio.org/hillwilliam/BGdiscography/?albumid=22319&v=fullrecord) and [Ever Call Ready](https://www.ibiblio.org/hillwilliam/BGdiscography/?albumid=2547&v=fullrecord). The [CMA’s 1989 awards record](https://cmaawards.com/news/year-category/1989/) and the [Country Music Hall of Fame and Museum’s 2022 concert listing](https://www.countrymusichalloffame.org/western-edge-opening-weekend-events) document the Desert Rose Band’s history.

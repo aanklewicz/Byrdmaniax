@@ -9,8 +9,8 @@
   B.groups["international-submarine-band"] = {
     name: "The International Submarine Band",
     type: "band",
-    years: "1966–1968",
-    blurb: "Gram Parsons formed the International Submarine Band in 1966 with musicians from the Boston folk scene, then moved it to Los Angeles in 1967. Their only album, Safe at Home, is one of the earliest country-rock records, though by the time it came out Parsons had already left to join the Byrds.",
+    years: "1965–1968",
+    blurb: "Gram Parsons formed the International Submarine Band in 1965 with musicians from the Boston folk scene. They moved to New York in 1966 and Los Angeles in 1967. Their only album, Safe at Home, is one of the earliest country-rock records. Parsons had already left to join the Byrds by the time it came out.",
     members: ["gram-parsons"],
   };
   B.groups["gram-parsons-solo"] = {
@@ -24,7 +24,7 @@
     name: "The Flying Burrito Brothers",
     type: "band",
     years: "1968–1972, 1974–1980s",
-    blurb: "Gram Parsons and Chris Hillman founded the Burritos in 1968 after both had left the Byrds, and former Byrds drummer Michael Clarke joined in 1969. After the original band folded in 1972, Sneaky Pete Kleinow and Chris Ethridge revived the name in 1974 with Gene Parsons, and Skip Battin joined in 1976, so four Byrds passed through the band in its first decade.",
+    blurb: "Gram Parsons and Chris Hillman founded the Burritos in 1968 after both had left the Byrds, and former Byrds drummer Michael Clarke joined in 1969. After the original band folded in 1972, Sneaky Pete Kleinow and Chris Ethridge revived the name in 1974 with Gene Parsons, and Skip Battin joined in 1976. Five Byrds passed through the band in its first decade.",
     members: ["gram-parsons", "hillman", "michael-clarke", "gene-parsons", "skip-battin"],
   };
   B.groups["kentucky-colonels"] = {
@@ -48,6 +48,20 @@
     blurb: "Gene Parsons played drums for the Byrds, but on his own records he plays nearly everything himself: guitar, banjo, bass, pedal steel and harmonica, plus the StringBender he built with Clarence White. His two solo studio albums came out six years apart, on Warner Bros. and on the small Sierra/Briar label.",
     members: ["gene-parsons"],
   };
+  B.groups["parsons-green"] = {
+    name: "Parsons Green",
+    type: "duo",
+    years: "Formed in 1986",
+    blurb: "Gene Parsons and folk singer Meridian Green formed Parsons Green in 1986. Their debut pairs their own songs with folk, country and soul covers.",
+    members: ["gene-parsons"],
+  };
+  B.groups["dawson-parsons"] = {
+    name: "Julian Dawson with Gene Parsons",
+    type: "duo",
+    years: "2001–2002",
+    blurb: "Dawson and Parsons made Hillbilly Zen in Northern California, with Parsons playing most of the instruments.",
+    members: ["gene-parsons"],
+  };
 
   // ---------------------------------------------------------------- people
   B.people["gram-parsons"] = Object.assign(B.people["gram-parsons"] || {}, {
@@ -57,15 +71,15 @@
     instruments: "Vocals, guitar, piano, organ",
     summary: "The Southern heir who called his music \"Cosmic American Music\" and pulled rock and country together, first in the Byrds and then with the Flying Burrito Brothers and Emmylou Harris.",
     bio: [
-      "Gram Parsons was born Ingram Cecil Connor III in Winter Haven, Florida, and grew up in Waycross, Georgia, before taking the surname of his stepfather. He played in rock-and-roll cover bands as a boy and had moved to folk music by about sixteen. In 1963 he joined his first professional group, the Shilos, which broke up in 1965. A brief stay at Harvard led to the International Submarine Band, which he formed in 1966 with Boston folk players and took to Los Angeles the following year.",
+      "Gram Parsons was born Ingram Cecil Connor III in Winter Haven, Florida, and grew up in Waycross, Georgia, before taking the surname of his stepfather. He played in rock-and-roll cover bands as a boy and had moved to folk music by about sixteen. In 1963 he joined his first professional group, the Shilos, which broke up in 1965. He formed the International Submarine Band during his brief stay at Harvard in 1965. The band moved to New York in 1966 and Los Angeles in 1967.",
       "The Submarine Band recorded Safe at Home for Lee Hazlewood's LHI label in 1967, but before it came out Chris Hillman had brought Parsons into the Byrds after an audition in February 1968. His standing in the group is still argued over. Roger McGuinn has always said Parsons was hired as a sideman, at first to play keyboards, and not taken in as a partner. Columbia's contract was signed only by McGuinn and Hillman, Parsons was paid a salary, and Hillman has said flatly that Gram was never a member. Even so, he was announced, photographed, credited and toured as a Byrd. He also steered the band towards Nashville and Sweetheart of the Rodeo, though Hazlewood's legal threats meant McGuinn re-sang several of his lead vocals.",
       "Parsons left in London in the summer of 1968, refusing to go on the band's South African tour, and spent time with Keith Richards and Mick Jagger. Back in Los Angeles he and Hillman founded the Flying Burrito Brothers. The Gilded Palace of Sin (1969) mixed honky-tonk, Southern soul and Nudie-suited psychedelia and was a critical success but sold poorly. Burrito Deluxe (1970) did worse, and by mid-1970 Hillman had fired him for missed and drunken shows.",
       "A solo deal with A&M and sessions with Terry Melcher came to nothing. In 1971 Parsons followed the Rolling Stones on tour and stayed at Richards' villa during the making of Exile on Main St., until his drug use got him asked to leave. On Hillman's recommendation he went to hear a young folk singer, Emmylou Harris, in Washington, and when Reprise signed him in 1972 she became his harmony partner on GP and on the early-1973 tour with his band the Fallen Angels.",
-      "He finished recording Grievous Angel that summer. On September 19, 1973, he died of an overdose of morphine and alcohol at the Joshua Tree Inn, aged 26. His road manager, Phil Kaufman, and a friend then stole his body and cremated it at Cap Rock in Joshua Tree, honouring a wish Parsons had expressed; they were fined $750. Grievous Angel was released in January 1974. In his short career Parsons did as much as anyone to start country rock and, later, alt-country, and Harris kept his songs in front of audiences for decades.",
+      "He finished recording Grievous Angel that summer. On September 19, 1973, he died of an overdose of morphine and alcohol at the Joshua Tree Inn, aged 26. His road manager, Phil Kaufman, and a friend then took his body and attempted to cremate it at Cap Rock in Joshua Tree, honouring a wish Parsons had expressed. Both men were fined $300. Grievous Angel was released in January 1974. Parsons helped pioneer country rock, and his records influenced generations of musicians. The Rock & Roll Hall of Fame inducted him in 2026 in its Early Influence category.",
     ],
     bands: [
-      { name: "The Shilohs", years: "1963–1965" },
-      { name: "The International Submarine Band", years: "1966–1968", group: "international-submarine-band" },
+      { name: "The Shilos", years: "1963–1965" },
+      { name: "The International Submarine Band", years: "1965–1968", group: "international-submarine-band" },
       { name: "The Byrds", years: "1968", group: "byrds" },
       { name: "The Flying Burrito Brothers", years: "1968–1970", group: "flying-burrito-brothers" },
       { name: "Gram Parsons (solo)", years: "1972–1973", group: "gram-parsons-solo" },
@@ -114,8 +128,9 @@
       { name: "The Byrds", years: "1968–1972", group: "byrds" },
       { name: "Gene Parsons (solo)", years: "1973–", group: "gene-parsons-solo" },
       { name: "The Flying Burrito Brothers", years: "1974–1976, 1978–1979", group: "flying-burrito-brothers" },
-      { name: "Parsons Green (with Meridian Green)", years: "mid-1980s–" },
+      { name: "Parsons Green (with Meridian Green)", years: "Formed in 1986", group: "parsons-green" },
       { name: "Haywire", years: "1990s" },
+      { name: "Julian Dawson with Gene Parsons", years: "2001–2002", group: "dawson-parsons" },
     ],
   });
 
@@ -705,6 +720,83 @@
       { name: "Gary Skardina, John Kovarek", roles: "Mixing" },
       { name: "Peter Cole", roles: "Additional engineering" },
     ],
-    notes: "Sierra/Briar SRS-8703. Running times are not given because no reliable source for them was found. Later releases: Birds of a Feather with Meridian Green as Parsons Green (1987/88) and Hillbilly Zen with Julian Dawson (2002). Neither is included here because their track lists and credits could not be verified.",
+    notes: "Sierra/Briar SRS-8703. Running times could not be verified.",
+  });
+
+  B.albums.push({
+    id: "birds-of-a-feather-parsons-green",
+    title: "Birds of a Feather",
+    group: "parsons-green",
+    year: 1988,
+    released: "1988",
+    studio: "Philo Hayward’s Studio, Comptche, California",
+    label: "Sierra (SE-4223)",
+    producer: "Gene Parsons",
+    summary: [
+      "Gene Parsons and Meridian Green open their first album as Parsons Green with William Bell’s “Don't Miss Your Water,” which Parsons’ former band the Byrds had recorded for Sweetheart of the Rodeo. Green and Parsons co-wrote the title track, and the album closes with an a cappella rendition of Richard Fariña’s “Quiet Joys of Brotherhood.”",
+    ],
+    tracks: [
+      { side: "A", n: 1, title: "Don't Miss Your Water", writers: "William Bell", length: "3:25" },
+      { side: "A", n: 2, title: "Birds of a Feather", writers: "Gene Parsons, Meridian Green", length: "4:41" },
+      { side: "A", n: 3, title: "Lookin' for Trouble", writers: "Steve Goodman", length: "3:28" },
+      { side: "A", n: 4, title: "California Blues", writers: "Jimmie Rodgers", length: "3:41" },
+      { side: "A", n: 5, title: "Lily's Hotbread", writers: "Gene Parsons", length: "2:51" },
+      { side: "A", n: 6, title: "No, You're Not Broken", writers: "Gene Parsons, Meridian Green", length: "3:27" },
+      { side: "B", n: 1, title: "Swing Down", writers: "Traditional", length: "3:08" },
+      { side: "B", n: 2, title: "Spoon River", writers: "Michael Peter Smith", length: "4:02" },
+      { side: "B", n: 3, title: "Wind & Rain", writers: "Gib Guilbeau, Gene Parsons", length: "4:03" },
+      { side: "B", n: 4, title: "Catch the Wind", writers: "Donovan", length: "4:32" },
+      { side: "B", n: 5, title: "Quiet Joys of Brotherhood", writers: "Richard Fariña, traditional melody", length: "4:07" },
+    ],
+    personnel: [
+      { name: "Gene Parsons", member: "gene-parsons", roles: "Vocals, guitar, banjo, bass, drums, pedal steel, harmonica; producer" },
+      { name: "Meridian Green", roles: "Vocals, guitar" },
+      { name: "Richie Rosenbaum", roles: "Drums on A1 and A4", guest: true },
+      { name: "Peter Oliva", roles: "Bass on A1 and A4", guest: true },
+      { name: "Lewis Demetri", roles: "Engineer" },
+    ],
+    notes: "Track order and side breaks follow the original LP. Track times follow the later CD edition.",
+  });
+  B.albums.push({
+    id: "hillbilly-zen",
+    title: "Hillbilly Zen",
+    group: "dawson-parsons",
+    year: 2002,
+    released: "2002",
+    recorded: "July 2001",
+    studio: "Temple Studios, Albion, California",
+    label: "Fledg’ling (UK); StringBender (US)",
+    producer: "Andy Metcalfe, Julian Dawson",
+    summary: [
+      "English singer-songwriter Julian Dawson recorded this set with Gene Parsons in California. Parsons backs Dawson across the album, playing banjo, pedal steel, drums and several other instruments. Meridian Green adds harmonies on five tracks.",
+    ],
+    tracks: [
+      { n: 1, title: "Freedom of the Highway", writers: "Julian Dawson", length: "3:22" },
+      { n: 2, title: "The Wall That Surrounds You", writers: "Julian Dawson, Bill Lloyd", length: "4:10" },
+      { n: 3, title: "Shadow of the Moon", writers: "Julian Dawson, Essra Mohawk", length: "3:56" },
+      { n: 4, title: "Don’t Just Do Something (Sit There Son)", writers: "Julian Dawson, Susan Longacre", length: "3:12" },
+      { n: 5, title: "Hillbillies on Pills", writers: "Julian Dawson, Stan Mitchell", length: "2:21" },
+      { n: 6, title: "To Hold You Again", writers: "Julian Dawson, Richard Ross", length: "4:19" },
+      { n: 7, title: "It’s Not Really Raining", writers: "Julian Dawson, Gene Pistilli", length: "3:21" },
+      { n: 8, title: "Banjo Song", writers: "Julian Dawson", length: "2:39" },
+      { n: 9, title: "Loser’s Blues", writers: "Julian Dawson", length: "2:45" },
+      { n: 10, title: "Baby Please", writers: "Julian Dawson, Jon Tiven, Sally Tiven", length: "3:15" },
+      { n: 11, title: "A Man Never Wanted (a Woman So Much)", writers: "Julian Dawson, Gene Pistilli", length: "3:34" },
+      { n: 12, title: "Harp to Heart", length: "3:24" },
+      { n: 13, title: "Let Me Down Slow", writers: "Julian Dawson, Holly Tashian, Barry Tashian", length: "2:40" },
+      { n: 14, title: "Blue Fingers", writers: "Julian Dawson", length: "2:45" },
+      { n: 15, title: "What Kind of Change", writers: "Julian Dawson, Gene Pistilli", length: "2:56" },
+    ],
+    personnel: [
+      { name: "Julian Dawson", roles: "Vocals, acoustic, electric and twelve-string guitars, harmonica; producer" },
+      { name: "Gene Parsons", member: "gene-parsons", roles: "Acoustic and electric guitars, banjo, pedal steel, mandolin, drums, percussion, spoons, bass, harmonica, harmony vocals" },
+      { name: "David Hayes", roles: "Bass on tracks 6 and 10", guest: true },
+      { name: "Lily Parsons", roles: "Bass on tracks 1, 13 and 14", guest: true },
+      { name: "Andy Metcalfe", roles: "Bass on track 9; producer, mixing", guest: true },
+      { name: "Meridian Green", roles: "Harmony vocals on tracks 1, 2, 6, 8 and 10", guest: true },
+      { name: "Peter Temple", roles: "Recording engineer" },
+      { name: "Denis Blackham", roles: "Mastering" },
+    ],
+    notes: "Track titles and timings follow the UK Fledg’ling edition.",
   });
 })(window.BYRDS);

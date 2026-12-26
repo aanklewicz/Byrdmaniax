@@ -17,7 +17,7 @@
 window.BYRDS = window.BYRDS || { people: {}, groups: {}, albums: [] };
 
 (function (B) {
-  // The eleven Byrds — official members, plus Gram Parsons, because we know he was.
+  // The eleven Byrds covered in the catalogue.
   const roster = [
     ["mcguinn",        "Roger McGuinn",   "1964–1973"],
     ["gene-clark",     "Gene Clark",      "1964–1966, 1967, 1973"],
@@ -39,16 +39,24 @@ window.BYRDS = window.BYRDS || { people: {}, groups: {}, albums: [] };
   B.lineups = [
     { label: "Original five", from: 1964.6, to: 1966.15, members: ["mcguinn", "gene-clark", "crosby", "hillman", "michael-clarke"] },
     { label: "Four-piece",    from: 1966.15, to: 1967.8, members: ["mcguinn", "crosby", "hillman", "michael-clarke"],
-      note: "Gene Clark leaves in early 1966; he returns briefly in late 1967 for about three weeks." },
-    { label: "Notorious trio", from: 1967.8, to: 1968.1, members: ["mcguinn", "hillman", "michael-clarke"],
-      note: "Crosby is fired in October 1967; Clarke drifts away during the Notorious sessions." },
+      note: "Gene Clark leaves in early 1966." },
+    { label: "Gene Clark briefly returns", from: 1967.8, to: 1967.86, members: ["mcguinn", "gene-clark", "hillman", "michael-clarke"],
+      note: "Clark rejoins for about three weeks after Crosby is fired in October 1967." },
+    { label: "Notorious trio", from: 1967.86, to: 1968.1, members: ["mcguinn", "hillman", "michael-clarke"],
+      note: "Michael Clarke is dismissed toward the end of the Notorious sessions." },
     { label: "Sweetheart band", from: 1968.1, to: 1968.6, members: ["mcguinn", "hillman", "kevin-kelley", "gram-parsons"] },
-    { label: "Transition",    from: 1968.6, to: 1968.8, members: ["mcguinn", "hillman", "kevin-kelley", "clarence-white"],
-      note: "Parsons quits on the eve of a South African tour; Hillman leaves later that year." },
-    { label: "Late-'68 band", from: 1968.8, to: 1969.75, members: ["mcguinn", "clarence-white", "gene-parsons", "john-york"] },
-    { label: "Final touring band", from: 1969.75, to: 1973.15, members: ["mcguinn", "clarence-white", "gene-parsons", "skip-battin"],
-      note: "Gene Parsons is dismissed in mid-1972 (John Guerin and then others fill in on drums until early 1973)." },
+    { label: "Clarence White joins", from: 1968.6, to: 1968.67, members: ["mcguinn", "hillman", "kevin-kelley", "clarence-white"],
+      note: "White replaces Gram Parsons after the South African tour." },
+    { label: "Gene Parsons joins", from: 1968.67, to: 1968.74, members: ["mcguinn", "hillman", "clarence-white", "gene-parsons"],
+      note: "Gene Parsons replaces Kevin Kelley on drums. Hillman leaves in September." },
+    { label: "Late-'68 band", from: 1968.74, to: 1969.75, members: ["mcguinn", "clarence-white", "gene-parsons", "john-york"] },
+    { label: "Longest-running touring line-up", from: 1969.75, to: 1972.55, members: ["mcguinn", "clarence-white", "gene-parsons", "skip-battin"],
+      note: "Gene Parsons is dismissed in July 1972." },
+    { label: "Final months on tour", from: 1972.55, to: 1973.11, members: ["mcguinn", "clarence-white", "skip-battin"],
+      note: "John Guerin takes over on drums until January 1973, followed by temporary drummers. Skip Battin is dismissed in February." },
+    { label: "Final touring shows", from: 1973.145, to: 1973.15, members: ["mcguinn", "hillman", "clarence-white"],
+      note: "Hillman fills in on bass and Joe Lala plays drums for the last two shows in February 1973." },
     { label: "1973 reunion",  from: 1972.8, to: 1973.3, members: ["mcguinn", "gene-clark", "crosby", "hillman", "michael-clarke"],
-      note: "The original five reconvene for the Asylum album Byrds." },
+      note: "The original five record the Asylum album Byrds in late 1972. It is released in March 1973." },
   ];
 })(window.BYRDS);

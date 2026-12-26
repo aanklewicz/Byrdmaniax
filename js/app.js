@@ -1,4 +1,4 @@
-/* Byrdmaniax — single-page app. No server, no storage, no tracking. */
+/* Byrdmaniax — catalogue views and hash-based navigation. */
 (function () {
   "use strict";
   const B = window.BYRDS || { people: {}, groups: {}, albums: [] };
@@ -24,7 +24,7 @@
   const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
   const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
   function fracYear(a) {
-    const r = norm(a.released);
+    const r = norm((a.released || "").split("(")[0]);
     const m = MONTHS.findIndex((mo) => r.includes(mo));
     const d = (r.match(/\b(\d{1,2})\b/) || [])[1];
     return a.year + (m >= 0 ? (m + (d ? (+d - 1) / 31 : 0.5)) / 12 : 0.5);
@@ -53,7 +53,7 @@
     if (!B.groups[a.group]) B.groups[a.group] = { name: a.group, type: "band" };
     return a;
   }).sort((a, b) => a.fy - b.fy || a.title.localeCompare(b.title));
-  const albumById = Object.fromEntries(albums.map((a) => [a.id, a]));
+  const albumById = Object.assign(Object.create(null), Object.fromEntries(albums.map((a) => [a.id, a])));
   const groupName = (g) => (B.groups[g] && B.groups[g].name) || g;
   const byrdsIn = (a, includeGuests) => {
     const seen = new Map();
@@ -147,13 +147,14 @@
       <div>
         <span class="kicker">The Byrds &amp; family · 1964 onward</span>
         <h1>Byrdmaniax</h1>
-        <p class="lede">Eleven Byrds, ${plural(groupsUsed.length, "band and solo project", "bands and solo projects")}, and every studio album they made — from the jingle-jangle of <em>Mr. Tambourine Man</em> to Crosby's <em>For Free</em>. Wander by member, by band, or by year.</p>
+        <p class="lede">Studio albums by eleven Byrds, from the band's first records in the 1960s to their later bands and solo projects. Browse by member, band, or year.</p>
         <div class="stats">
           <div class="stat"><b>${people.length}</b><span>Byrds</span></div>
           <div class="stat"><b>${albums.length}</b><span>Studio albums</span></div>
           <div class="stat"><b>${totalTracks.toLocaleString("en-CA")}</b><span>Songs</span></div>
           <div class="stat"><b>${groupsUsed.length}</b><span>Acts</span></div>
         </div>
+        <p class="small muted"><a href="https://github.com/aanklewicz/Byrdmaniax">View the source on GitHub</a>. Pull requests are welcome.</p>
       </div>
       <button class="hero-art" id="hero-disc" aria-label="Spin the record" style="border:0;background:none;padding:0;cursor:pointer"><div class="ring"></div><div class="label"></div></button>
     </section>
@@ -162,7 +163,7 @@
     ${byrdsAlbums.length ? `<div class="shelf">${byrdsAlbums.map((a) => albumCard(a, String(a.year))).join("")}</div>` : `<div class="empty">Byrds album data hasn't loaded yet.</div>`}
 
     <div class="section-head"><h2>Who flew when</h2><a href="#/timeline">Full career timeline →</a></div>
-    <p class="muted small">Hover a bar to see the line-up; click a name to read the bio. Ticks along the bottom are the studio albums.</p>
+    <p class="muted small">Select a bar to see the line-up or a name to read the bio. Dots along the bottom link to the albums.</p>
     ${lineupChart()}
     <div class="lineup-detail" id="lineup-detail" aria-live="polite"></div>
 
@@ -178,7 +179,7 @@
     const rows = people;
     const H = top + rows.length * rowH + 50;
     const sx = (y) => L + ((y - x0) / (x1 - x0)) * (W - L - R);
-    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Timeline of Byrds line-ups, 1964 to 1973">`;
+    let s = `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Timeline of Byrds line-ups, 1964 to 1973">`;
     s += `<g class="axis">`;
     for (let y = 1965; y <= 1973; y++) s += `<line x1="${sx(y)}" x2="${sx(y)}" y1="${top}" y2="${top + rows.length * rowH}"/><text x="${sx(y)}" y="${top + rows.length * rowH + 16}" text-anchor="middle">${y}</text>`;
     s += `</g>`;
@@ -188,12 +189,12 @@
       B.lineups.forEach((lu, li) => {
         if (!lu.members.includes(p.id)) return;
         const reunion = /reunion/i.test(lu.label);
-        s += `<rect class="bar" data-lu="${li}" x="${sx(lu.from)}" y="${y + (reunion ? 17 : 6)}" width="${Math.max(3, sx(lu.to) - sx(lu.from) - 1)}" height="${reunion ? 7 : 14}" rx="3" fill="${MEMBER_COLOURS[p.id]}" ${reunion ? 'opacity=".7"' : ""}/>`;
+        s += `<rect class="bar" role="button" tabindex="0" aria-label="${esc(p.name + " — " + lu.label)}" aria-controls="lineup-detail" data-lu="${li}" x="${sx(lu.from)}" y="${y + (reunion ? 17 : 6)}" width="${Math.max(3, sx(lu.to) - sx(lu.from) - 1)}" height="${reunion ? 7 : 14}" rx="3" fill="${MEMBER_COLOURS[p.id]}" ${reunion ? 'opacity=".7"' : ""}/>`;
       });
     });
     const yb = top + rows.length * rowH + 30;
     groupAlbums("byrds").forEach((a) => {
-      s += `<a class="album-tick" href="#/album/${a.id}" data-album="${a.id}"><circle cx="${sx(a.fy)}" cy="${yb}" r="6" fill="var(--ink)"/></a>`;
+      s += `<a class="album-tick" href="#/album/${a.id}" data-album="${a.id}" aria-label="${esc(a.title + " (" + a.year + ")")}"><circle cx="${sx(a.fy)}" cy="${yb}" r="6" fill="var(--ink)"/></a>`;
     });
     s += `</svg>`;
     return `<div class="chart-wrap" id="lineup-chart">${s}</div>`;
@@ -202,14 +203,18 @@
   function wireLineup() {
     const wrap = document.getElementById("lineup-chart"); if (!wrap) return;
     const detail = document.getElementById("lineup-detail");
+    const selectLineup = (index) => {
+      wrap.classList.toggle("dim", index !== undefined);
+      wrap.querySelectorAll(".bar").forEach((bar) => bar.classList.toggle("hot", bar.dataset.lu === index));
+      if (index === undefined) return;
+      const lu = B.lineups[index];
+      detail.innerHTML = `<b>${esc(lu.label)}</b> — ${lu.members.map((m) => esc(B.people[m].name)).join(", ")}${lu.note ? `. <span class="muted">${esc(lu.note)}</span>` : ""}`;
+    };
     wrap.addEventListener("mouseover", (e) => {
       const bar = e.target.closest(".bar");
       const tick = e.target.closest(".album-tick");
       if (bar) {
-        const lu = B.lineups[+bar.dataset.lu];
-        wrap.classList.add("dim");
-        wrap.querySelectorAll(`.bar[data-lu="${bar.dataset.lu}"]`).forEach((b) => b.classList.add("hot"));
-        detail.innerHTML = `<b>${esc(lu.label)}</b> — ${lu.members.map((m) => esc(B.people[m].name)).join(", ")}${lu.note ? `. <span class="muted">${esc(lu.note)}</span>` : ""}`;
+        selectLineup(bar.dataset.lu);
       } else if (tick) {
         const a = albumById[tick.dataset.album];
         showTip(e, `<b>${esc(a.title)}</b><br>${esc(a.released || a.year)}`);
@@ -217,10 +222,20 @@
     });
     wrap.addEventListener("mousemove", (e) => { if (e.target.closest(".album-tick")) { const a = albumById[e.target.closest(".album-tick").dataset.album]; showTip(e, `<b>${esc(a.title)}</b><br>${esc(a.released || a.year)}`); } });
     wrap.addEventListener("mouseout", (e) => {
-      if (e.target.closest(".bar")) { wrap.classList.remove("dim"); wrap.querySelectorAll(".hot").forEach((b) => b.classList.remove("hot")); }
+      if (e.target.closest(".bar")) selectLineup(undefined);
       hideTip();
     });
-    wrap.addEventListener("click", (e) => { const bar = e.target.closest(".bar"); if (bar) bar.dispatchEvent(new MouseEvent("mouseover", { bubbles: true })); });
+    wrap.addEventListener("click", (e) => {
+      const bar = e.target.closest(".bar");
+      if (bar) selectLineup(bar.dataset.lu);
+    });
+    wrap.addEventListener("keydown", (e) => {
+      const bar = e.target.closest(".bar");
+      if (bar && (e.key === "Enter" || e.key === " ")) {
+        e.preventDefault();
+        selectLineup(bar.dataset.lu);
+      }
+    });
   }
 
   function spin() {
@@ -242,12 +257,12 @@
 
   function viewMembers() {
     return `<span class="kicker">The flock</span><h1>The Byrds</h1>
-      <p class="lede">The ten men who were officially in the band between 1964 and 1973 — plus Gram Parsons. Roger McGuinn has long maintained Gram was a salaried sideman rather than a member; he was signed, photographed and toured as a Byrd, and he's here.</p>
+      <p class="lede">Eleven musicians from the Byrds' 1964–1973 line-ups, including Gram Parsons, who toured with the band and helped shape <em>Sweetheart of the Rodeo</em>.</p>
       <div class="member-grid" style="margin-top:28px">${people.map(memberCard).join("")}</div>`;
   }
 
   function viewMember(id) {
-    const p = B.people[id];
+    const p = Object.hasOwn(B.people, id) ? B.people[id] : null;
     if (!p) return notFound();
     const own = albumsFor(id);
     const guest = guestFor(id);
@@ -312,7 +327,8 @@
     if (!a) return notFound();
     const sides = [];
     a.tracks.forEach((t) => { const k = t.side || ""; let s = sides.find((x) => x.k === k); if (!s) sides.push(s = { k, list: [] }); s.list.push(t); });
-    const total = a.tracks.reduce((n, t) => n + parseLen(t.length), 0);
+    const durations = a.tracks.map((t) => parseLen(t.length));
+    const total = durations.every((seconds) => seconds > 0) ? durations.reduce((sum, seconds) => sum + seconds, 0) : 0;
     const tracks = sides.map((s) => `${s.k ? `<div class="side-label">Side ${esc(s.k)}</div>` : ""}<ol class="tracklist">${s.list.map((t) => `<li class="track">
         <span class="n">${esc(t.n)}</span>
         <span><span class="tt">${esc(t.title)}</span>${t.writers ? `<span class="tw">${esc(t.writers)}</span>` : ""}${t.lead ? `<span class="lead">Lead vocal: ${esc(t.lead)}</span>` : ""}</span>
@@ -370,7 +386,7 @@
 
   // Albums browser with filters (state lives in the hash query)
   function viewAlbums(q) {
-    const sel = (q.get("byrds") || "").split(",").filter((x) => B.people[x]);
+    const sel = (q.get("byrds") || "").split(",").filter((x) => Object.hasOwn(B.people, x));
     const act = q.get("act") || "";
     const dec = q.get("decade") || "";
     const text = q.get("q") || "";
@@ -389,11 +405,11 @@
     if (sort === "new") list = list.slice().reverse();
     const decades = [...new Set(albums.map((a) => Math.floor(a.year / 10) * 10))].sort();
     const acts = groupsUsed.slice().sort((x, y) => groupName(x).localeCompare(groupName(y)));
-    return `<span class="kicker">The catalogue</span><h1>Every studio album</h1>
+    return `<span class="kicker">The catalogue</span><h1>Studio albums</h1>
       <p class="lede">Pick one Byrd to see their records — pick two or more to find the albums they made together.</p>
       <div class="filters" id="filters">
-        <div class="filter-row"><span class="fl">Byrds</span><div class="chips">${people.map((p) => `<button type="button" class="chip" data-byrd="${p.id}" aria-pressed="${sel.includes(p.id)}">${memberDot(p.id)}${esc(p.name)}</button>`).join("")}</div></div>
-        <div class="filter-row"><span class="fl">Decade</span><div class="chips">${decades.map((d) => `<button type="button" class="chip" data-decade="${d}" aria-pressed="${String(+dec === d)}">${d}s</button>`).join("")}</div></div>
+        <div class="filter-row"><span class="fl">Byrds</span><div class="chips">${people.map((p) => `<button type="button" class="chip" id="filter-${p.id}" data-byrd="${p.id}" aria-pressed="${sel.includes(p.id)}">${memberDot(p.id)}${esc(p.name)}</button>`).join("")}</div></div>
+        <div class="filter-row"><span class="fl">Decade</span><div class="chips">${decades.map((d) => `<button type="button" class="chip" id="filter-${d}" data-decade="${d}" aria-pressed="${String(+dec === d)}">${d}s</button>`).join("")}</div></div>
         <div class="filter-row">
           <label for="f-act">Act</label>
           <select id="f-act"><option value="">All bands &amp; solo work</option>${acts.map((g) => `<option value="${esc(g)}" ${g === act ? "selected" : ""}>${esc(groupName(g))}</option>`).join("")}</select>
@@ -406,9 +422,23 @@
       <div class="result-count"><span>${plural(list.length, "album")}${sel.length ? ` featuring ${sel.map((s) => esc(B.people[s].name)).join(" + ")}` : ""}</span>${sel.length || act || dec || text || guests ? `<a href="#/albums">Clear filters</a>` : ""}</div>
       ${list.length ? `<div class="album-grid">${list.map((a) => albumCard(a)).join("")}</div>` : `<div class="empty">No albums match those filters. ${sel.length > 1 ? "Try “Include guest spots”, or fewer Byrds." : ""}</div>`}`;
   }
-  function wireAlbums(q) {
+  function wireAlbums(initialPath) {
     const f = document.getElementById("filters"); if (!f) return;
-    const go = (mut) => { const n = new URLSearchParams(q); mut(n); [...n.keys()].forEach((k) => { if (!n.get(k)) n.delete(k); }); location.hash = "#/albums" + (n.toString() ? "?" + n : ""); };
+    const fq = document.getElementById("f-q");
+    const go = (mutate) => {
+      clearTimeout(albumFilterTimer);
+      const [path, query] = splitHash();
+      if (path !== initialPath && path !== "albums") return;
+      const params = new URLSearchParams(query);
+      if (fq.value) params.set("q", fq.value);
+      else params.delete("q");
+      mutate?.(params);
+      for (const key of [...params.keys()]) {
+        if (!params.get(key)) params.delete(key);
+      }
+      const queryString = params.toString();
+      location.hash = "#/albums" + (queryString ? "?" + queryString : "");
+    };
     f.addEventListener("click", (e) => {
       const b = e.target.closest("[data-byrd]"), d = e.target.closest("[data-decade]");
       if (b) go((n) => { const s = new Set((n.get("byrds") || "").split(",").filter(Boolean)); s.has(b.dataset.byrd) ? s.delete(b.dataset.byrd) : s.add(b.dataset.byrd); n.set("byrds", [...s].join(",")); });
@@ -417,8 +447,10 @@
     document.getElementById("f-act").onchange = (e) => go((n) => n.set("act", e.target.value));
     document.getElementById("f-sort").onchange = (e) => go((n) => n.set("sort", e.target.value === "year" ? "" : e.target.value));
     document.getElementById("f-guests").onchange = (e) => go((n) => n.set("guests", e.target.checked ? "1" : ""));
-    let t; const fq = document.getElementById("f-q");
-    fq.oninput = () => { clearTimeout(t); t = setTimeout(() => { keepFocus = "f-q"; go((n) => n.set("q", fq.value)); }, 250); };
+    fq.oninput = () => {
+      clearTimeout(albumFilterTimer);
+      albumFilterTimer = setTimeout(go, 250);
+    };
   }
 
   function viewActs() {
@@ -429,7 +461,7 @@
         <div class="meta">${G.type === "solo" ? "Solo · " : G.type === "duo" ? "Duo · " : ""}${plural(l.length, "album")} · ${l[0].year}${l.length > 1 ? "–" + l[l.length - 1].year : ""}</div>
         <div class="dots">${gb.map((m) => `<span class="dot" title="${esc(B.people[m].name)}" style="--c:${MEMBER_COLOURS[m]}"></span>`).join("")}</div></div></a>`; };
     return `<span class="kicker">Family tree</span><h1>Bands &amp; solo work</h1>
-      <p class="lede">Every act in which a Byrd was a member and made a studio album. Coloured dots show which Byrds played in each.</p>
+      <p class="lede">Bands and solo projects in the catalogue. Coloured dots show which Byrds played in each.</p>
       <div class="act-list" style="margin-top:28px">${order.map(card).join("")}</div>`;
   }
 
@@ -452,29 +484,45 @@
     const guests = q.get("guests") === "1";
     const years = albums.map((a) => a.year);
     const x0 = Math.min(1963, ...years) - 0.5, x1 = Math.max(...years, 2020) + 1;
-    const W = 1100, L = 150, R = 20, rowH = 44, top = 14;
-    const H = top + people.length * rowH + 34;
+    const W = 1100, L = 150, R = 20, top = 14;
     const sx = (y) => L + ((y - x0) / (x1 - x0)) * (W - L - R);
-    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Studio albums by each Byrd over time"><g class="axis">`;
+    let maxOffset = 0;
+    const rows = people.map((p) => {
+      const list = guests ? albums.filter((a) => a.byrds.some((b) => b.id === p.id)) : albumsFor(p.id);
+      const lanes = new Map();
+      const markers = list.map((a) => {
+        const x = sx(a.fy);
+        let lane = 0;
+        let y = 0;
+        while (lanes.has(lane) && x - lanes.get(lane) < 16) {
+          lane++;
+          y = Math.ceil(lane / 2) * (lane % 2 ? -16 : 16);
+        }
+        lanes.set(lane, x);
+        maxOffset = Math.max(maxOffset, Math.abs(y));
+        return { a, x, y };
+      });
+      return { p, markers };
+    });
+    const rowH = Math.max(44, 2 * maxOffset + 20);
+    const H = top + rows.length * rowH + 34;
+    let s = `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Studio albums by each Byrd over time"><g class="axis">`;
     for (let y = Math.ceil(x0 / 5) * 5; y <= x1; y += 5) s += `<line x1="${sx(y)}" x2="${sx(y)}" y1="${top}" y2="${top + people.length * rowH}" ${y % 10 ? 'stroke-dasharray="2 4"' : ""}/>${y % 10 === 0 ? `<text x="${sx(y)}" y="${H - 8}" text-anchor="middle">${y}</text>` : ""}`;
     s += `</g>`;
-    people.forEach((p, i) => {
+    rows.forEach(({ p, markers }, i) => {
       const y = top + i * rowH + rowH / 2;
       s += `<a href="#/member/${p.id}"><text class="row-label" x="${L - 12}" y="${y + 4}" text-anchor="end">${esc(p.name)}</text></a>`;
       s += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="var(--rule)"/>`;
-      const list = guests ? albums.filter((a) => a.byrds.some((b) => b.id === p.id)) : albumsFor(p.id);
-      const stack = {};
-      list.forEach((a) => {
-        const k = a.year; const n = stack[k] = (stack[k] || 0) + 1;
-        const dy = (n - 1) % 3 === 0 ? 0 : (n % 2 ? 1 : -1) * Math.ceil((n - 1) / 2) * 9;
+      markers.forEach(({ a, x, y: offset }) => {
         const isGuest = !a.core.includes(p.id);
-        s += `<a href="#/album/${a.id}"><circle class="pt" data-album="${a.id}" data-group="${esc(a.group)}" cx="${sx(a.fy)}" cy="${y + dy}" r="${a.group === "byrds" ? 7 : 5.5}" fill="${isGuest ? "var(--card)" : groupColour(a.group)}" ${isGuest ? `stroke="${groupColour(a.group)}" style="stroke-width:2"` : ""}/></a>`;
+        const label = `${a.title} (${a.year}) — ${p.name}${isGuest ? ", guest appearance" : ""}`;
+        s += `<a href="#/album/${a.id}" aria-label="${esc(label)}"><circle class="pt${isGuest ? " guest" : ""}" data-album="${a.id}" data-group="${esc(a.group)}" cx="${x}" cy="${y + offset}" r="${a.group === "byrds" ? 7 : 5.5}" fill="${isGuest ? "var(--card)" : groupColour(a.group)}" ${isGuest ? `style="--act:${groupColour(a.group)}"` : ""}/></a>`;
       });
     });
     s += `</svg>`;
     const legendGroups = groupsUsed.slice().sort((x, y) => groupName(x).localeCompare(groupName(y)));
-    return `<span class="kicker">Six decades</span><h1>Career timeline</h1>
-      <p class="lede">Every studio album, plotted by year for each Byrd. Hover a dot for the record; hover an act below to light up everywhere it appears.</p>
+    return `<h1>Career timeline</h1>
+      <p class="lede">Albums in the catalogue, plotted by year for each Byrd. Select a dot to open the album. Hover over or focus an act below to highlight its albums.</p>
       <div class="filter-row" style="margin:14px 0"><label class="small" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="t-guests" ${guests ? "checked" : ""}> Show guest appearances (hollow dots)</label></div>
       <div class="chart-wrap" id="career">${s}</div>
       <div class="legend" id="legend">${legendGroups.map((g) => `<a class="chip" href="#/act/${esc(g)}" data-g="${esc(g)}"><span class="dot" style="--c:${groupColour(g)}"></span>${esc(groupName(g))}</a>`).join("")}</div>`;
@@ -507,13 +555,17 @@
     albums.forEach((a) => a.personnel.forEach((p) => { if (!p.member && norm(p.name).includes(t)) { if (!musicians.has(p.name)) musicians.set(p.name, []); musicians.get(p.name).push({ a, roles: p.roles }); } }));
     const hl = (s) => { const i = norm(s).indexOf(t); if (i < 0 || norm(s).length !== s.length) return esc(s); return esc(s.slice(0, i)) + "<mark>" + esc(s.slice(i, i + t.length)) + "</mark>" + esc(s.slice(i + t.length)); };
     const total = ppl.length + acts.length + albs.length + songs.length + musicians.size;
+    const songResult = ({ a, tr }) => `<a class="song-result" href="#/album/${a.id}"><div>${cover(a)}</div><div><div class="s">${hl(tr.title)}</div><div class="a">${esc(tr.writers || "")}${tr.writers ? " · " : ""}${esc(a.title)} — ${esc(groupName(a.group))}, ${a.year}</div></div></a>`;
+    const creditResult = ([name, credits]) => `<div class="song-result" style="grid-template-columns:1fr"><div><div class="s">${hl(name)}</div><div class="a">${credits.map(({ a }) => `<a href="#/album/${a.id}">${esc(a.title)}</a> (${a.year})`).join(" · ")}</div></div></div>`;
+    const showResults = (items, render, limit, label) => items.slice(0, limit).map(render).join("") +
+      (items.length > limit ? `<details><summary>Show ${items.length - limit} more ${label}</summary>${items.slice(limit).map(render).join("")}</details>` : "");
     return `<span class="kicker">Search</span><h1>“${esc(term)}”</h1><p class="muted">${plural(total, "result")}</p>
       <div class="results">
       ${ppl.length ? `<h2>Byrds</h2><div class="chips">${ppl.map((p) => memberChip(p.id)).join("")}</div>` : ""}
       ${acts.length ? `<h2>Bands</h2><div class="chips">${acts.map((g) => `<a class="chip" href="#/act/${esc(g)}"><span class="dot" style="--c:${groupColour(g)}"></span>${esc(groupName(g))}</a>`).join("")}</div>` : ""}
       ${albs.length ? `<h2>Albums</h2><div class="album-grid">${albs.map((a) => albumCard(a)).join("")}</div>` : ""}
-      ${songs.length ? `<h2>Songs <span class="muted small">${songs.length}</span></h2>${songs.slice(0, 200).map(({ a, tr }) => `<a class="song-result" href="#/album/${a.id}"><div>${cover(a)}</div><div><div class="s">${hl(tr.title)}</div><div class="a">${esc(tr.writers || "")}${tr.writers ? " · " : ""}${esc(a.title)} — ${esc(groupName(a.group))}, ${a.year}</div></div></a>`).join("")}` : ""}
-      ${musicians.size ? `<h2>Other musicians &amp; producers</h2>${[...musicians.entries()].slice(0, 40).map(([n, l]) => `<div class="song-result" style="grid-template-columns:1fr"><div><div class="s">${hl(n)}</div><div class="a">${l.map(({ a }) => `<a href="#/album/${a.id}">${esc(a.title)}</a> (${a.year})`).join(" · ")}</div></div></div>`).join("")}` : ""}
+      ${songs.length ? `<h2>Songs <span class="muted small">${songs.length}</span></h2>${showResults(songs, songResult, 50, "songs")}` : ""}
+      ${musicians.size ? `<h2>Other musicians &amp; producers</h2>${showResults([...musicians], creditResult, 40, "people")}` : ""}
       ${!total ? `<div class="empty">Nothing found. Try part of a song title, e.g. “tambourine” or “wooden”.</div>` : ""}
       </div>`;
   }
@@ -521,22 +573,40 @@
   const notFound = () => `<h1>Not found</h1><p class="lede">That page flew off somewhere. <a href="#/">Head home</a>.</p>`;
 
   // ---------- Router ----------
-  let keepFocus = null;
-  function route() {
+  let albumFilterTimer, searchTimer, previousView;
+  function splitHash() {
     const raw = location.hash.replace(/^#\/?/, "");
-    const [path, qs] = raw.split("?");
-    const q = new URLSearchParams(qs || "");
-    const parts = path.split("/").filter(Boolean).map(decodeURIComponent);
-    const [view, id] = parts;
+    const separator = raw.indexOf("?");
+    return separator < 0 ? [raw, ""] : [raw.slice(0, separator), raw.slice(separator + 1)];
+  }
+
+  function route() {
+    clearTimeout(albumFilterTimer);
+    clearTimeout(searchTimer);
+    const [path, qs] = splitHash();
+    const q = new URLSearchParams(qs);
+    let view, id;
+    try {
+      const parts = path.split("/").filter(Boolean).map(decodeURIComponent);
+      [view, id] = parts;
+      if (parts.length > 2 || (parts.length === 2 && !["album", "member", "act"].includes(view))) view = "missing";
+    } catch (error) {
+      if (!(error instanceof URIError)) throw error;
+      view = "missing";
+    }
+    const active = document.activeElement;
+    const sameView = view === previousView;
+    const restoreFocus = sameView && active.matches("#filters [id], #t-guests");
+    const selection = restoreFocus && active.id === "f-q" ? [active.selectionStart, active.selectionEnd] : null;
     let html, after, nav = view || "home", title = "Byrdmaniax";
     switch (view) {
       case undefined: case "": html = viewHome(); after = () => { wireLineup(); spin(); const d = document.getElementById("hero-disc"); d.onclick = () => { d.classList.toggle("spinning"); spin(); }; }; break;
-      case "albums": html = viewAlbums(q); after = () => wireAlbums(q); title = "Albums · Byrdmaniax"; break;
+      case "albums": html = viewAlbums(q); after = () => wireAlbums(path); title = "Albums · Byrdmaniax"; break;
       case "album": html = viewAlbum(id); nav = "albums"; title = (albumById[id] ? albumById[id].title + " · " : "") + "Byrdmaniax"; break;
       case "members": html = viewMembers(); title = "The Byrds · Byrdmaniax"; break;
-      case "member": html = viewMember(id); nav = "members"; title = (B.people[id] ? B.people[id].name + " · " : "") + "Byrdmaniax"; break;
+      case "member": html = viewMember(id); nav = "members"; title = (Object.hasOwn(B.people, id) ? B.people[id].name + " · " : "") + "Byrdmaniax"; break;
       case "acts": html = viewActs(); title = "Bands · Byrdmaniax"; break;
-      case "act": html = viewAct(id); nav = "acts"; title = groupName(id) + " · Byrdmaniax"; break;
+      case "act": html = viewAct(id); nav = "acts"; title = groupAlbums(id).length ? groupName(id) + " · Byrdmaniax" : "Byrdmaniax"; break;
       case "timeline": html = viewTimeline(q); after = () => wireTimeline(q); title = "Timeline · Byrdmaniax"; break;
       case "search": html = viewSearch(q); nav = ""; title = "Search · Byrdmaniax"; break;
       default: html = notFound();
@@ -544,20 +614,46 @@
     hideTip();
     main.innerHTML = html;
     document.title = title;
-    document.querySelectorAll("[data-nav]").forEach((a) => a.classList.toggle("active", a.dataset.nav === nav));
+    document.querySelectorAll("[data-nav]").forEach((a) => {
+      const current = a.dataset.nav === nav;
+      a.classList.toggle("active", current);
+      if (current) a.setAttribute("aria-current", a.dataset.nav === (view || "home") ? "page" : "location");
+      else a.removeAttribute("aria-current");
+    });
     if (after) after();
-    if (keepFocus) { const el = document.getElementById(keepFocus); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } keepFocus = null; }
-    else if (view !== "albums" && view !== "timeline" && view !== "search") window.scrollTo(0, 0);
-    const s = document.getElementById("search");
-    if (view === "search" && document.activeElement !== s) s.value = q.get("q") || "";
+    if (restoreFocus) {
+      const control = document.getElementById(active.id);
+      control?.focus({ preventScroll: true });
+      if (selection) control?.setSelectionRange(...selection);
+    } else if (!sameView || !["albums", "timeline", "search"].includes(view)) {
+      window.scrollTo(0, 0);
+    }
+    const searchValue = view === "search" ? q.get("q") || "" : "";
+    if (active !== sInput || sInput.value.trim() !== searchValue) sInput.value = searchValue;
+    previousView = view;
   }
   window.addEventListener("hashchange", route);
+  document.querySelector(".skip").addEventListener("click", (e) => {
+    e.preventDefault();
+    main.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  });
 
   // Global search
   const sInput = document.getElementById("search");
-  let st;
-  sInput.addEventListener("input", () => { clearTimeout(st); st = setTimeout(() => { const v = sInput.value.trim(); location.hash = v ? "#/search?q=" + encodeURIComponent(v) : "#/"; }, 220); });
-  document.getElementById("search-form").addEventListener("submit", (e) => { e.preventDefault(); const v = sInput.value.trim(); if (v) location.hash = "#/search?q=" + encodeURIComponent(v); });
+  function search() {
+    clearTimeout(searchTimer);
+    const value = sInput.value.trim();
+    location.hash = value ? "#/search?q=" + encodeURIComponent(value) : "#/";
+  }
+  sInput.addEventListener("input", () => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(search, 220);
+  });
+  document.getElementById("search-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    search();
+  });
   document.addEventListener("keydown", (e) => {
     if (e.key === "/" && !/input|textarea|select/i.test(document.activeElement.tagName)) { e.preventDefault(); sInput.focus(); sInput.select(); }
     if (e.key === "Escape" && document.activeElement === sInput) { sInput.blur(); }

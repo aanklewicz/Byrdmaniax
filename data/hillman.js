@@ -56,7 +56,7 @@
   B.groups["desert-rose-band"] = {
     name: "The Desert Rose Band",
     type: "band",
-    years: "1985–1994",
+    years: "1985–1994; reunions through 2022",
     members: ["hillman"],
     blurb: "Hillman's most commercially successful post-Byrds band, formed in 1985 with Herb Pedersen, John Jorgenson, JayDee Maness, Bill Bryson and Steve Duncan. Its blend of California country, bluegrass harmony and twangy Telecaster delivered a run of country hits in the late 1980s, including the number ones \"He's Back and I'm Blue\" and \"I Still Believe in You\"."
   };
@@ -87,7 +87,7 @@
       "Chris Hillman was born in Los Angeles and grew up largely on his family's ranch property in rural northern San Diego County. Folk records brought home by an older sister and the country television shows of late-1950s southern California got him hooked, and he soon fixed on bluegrass and the mandolin, even travelling to Berkeley for lessons. His father died by suicide when Chris was 16. By his mid-teens he was respected enough in San Diego's folk circles to join the Scottsville Squirrel Barkers, and when they folded in 1963 he moved up to the Golden State Boys — soon renamed the Hillmen — alongside Vern and Rex Gosdin.",
       "The Hillmen's manager, Jim Dickson, then offered him a job in a new Los Angeles folk-rock group: the Byrds. Hillman had never played electric bass, but his bluegrass ear produced a melodic, contrapuntal style that became part of the band's sound. Quiet on the early records, he blossomed after Gene Clark's departure, co-writing \"So You Want to Be a Rock 'n' Roll Star\" and writing \"Have You Seen Her Face\" and \"Time Between\" for Younger Than Yesterday, and sharing in most of the songwriting on The Notorious Byrd Brothers. In 1968, with the group down to him and McGuinn, he championed the arrival of Gram Parsons and the Nashville detour that became Sweetheart of the Rodeo.",
       "Hillman left the Byrds late in 1968 and co-founded the Flying Burrito Brothers with Parsons, switching to rhythm guitar and mandolin for The Gilded Palace of Sin and staying on after Parsons was fired. In 1971 he joined Stephen Stills in Manassas, whose 1972 double album is often counted among the high points of both men's careers; Stills even gave him a 1924 Lloyd Loar Gibson F-5 mandolin. After the brief 1973 reunion of the original Byrds he formed the Souther–Hillman–Furay Band, made two solo albums for Asylum, and teamed up again with Roger McGuinn and Gene Clark in McGuinn, Clark & Hillman, which shrank to the McGuinn–Hillman duo by 1980.",
-      "In the early 1980s Hillman went home to acoustic music, cutting Morning Sky and Desert Rose for Sugar Hill with Herb Pedersen and old friends, and recording gospel music with Bernie Leadon, Al Perkins, Jerry Scheff and David Mansfield. In 1985 he and Pedersen built the Desert Rose Band, which became the most commercially successful project of his post-Byrds life: a string of country hits, three Academy of Country Music touring-band awards and the CMA's Horizon Award, before he disbanded it in 1994. In 1991 he was inducted into the Rock and Roll Hall of Fame as a Byrd.",
+      "In the early 1980s Hillman went home to acoustic music, cutting Morning Sky and Desert Rose for Sugar Hill with Herb Pedersen and old friends, and recording gospel music with Bernie Leadon, Al Perkins, Jerry Scheff and David Mansfield. In 1985 he and Pedersen started the Desert Rose Band, which scored a string of country hits, won three Academy of Country Music touring-band awards and earned a CMA Horizon Award nomination. The band split in 1994 and later reunited, playing its final show in 2022. In 1991 Hillman was inducted into the Rock & Roll Hall of Fame as a Byrd.",
       "Since then he has worked mostly in acoustic settings — with Pedersen as a duo, with Tony and Larry Rice in Rice, Rice, Hillman & Pedersen, and on solo records such as Like a Hurricane and The Other Side. Bidin' My Time (2017), produced by Tom Petty and featuring McGuinn, David Crosby and members of the Heartbreakers, was widely hailed as a graceful look back over his whole career. He toured with McGuinn and Marty Stuart for the 50th anniversary of Sweetheart of the Rodeo, and in 2020 published his memoir, Time Between: My Life as a Byrd, Burrito Brother and Beyond (BMG Books).",
       "Hillman identifies as a Christian; his marriage to former record executive Connie Pappas in 1979 led him into the Greek Orthodox Church, where he has sung in the choir. His legacy is less about any single record than about a sensibility: the bluegrass mandolinist who taught a rock band to harmonise like the Louvin Brothers, and who kept the bridge between country music and rock 'n' roll open for six decades."
     ],
@@ -102,8 +102,9 @@
       { name: "Chris Hillman (solo)", years: "1976–present", group: "hillman-solo" },
       { name: "McGuinn, Clark & Hillman", years: "1977–1980", group: "mcguinn-clark-hillman" },
       { name: "McGuinn–Hillman", years: "1980–1981", group: "mcguinn-hillman" },
-      { name: "Down Home Praise / Ever Call Ready (gospel projects)", years: "1983–1985" },
-      { name: "The Desert Rose Band", years: "1985–1994, 2008", group: "desert-rose-band" },
+      { name: "Down Home Praise", years: "1983", group: "down-home-praise" },
+      { name: "Ever Call Ready", years: "1985", group: "ever-call-ready" },
+      { name: "The Desert Rose Band", years: "1985–1994; reunions through 2022", group: "desert-rose-band" },
       { name: "Rice, Rice, Hillman & Pedersen", years: "1996–2001", group: "rice-rice-hillman-pedersen" },
       { name: "Chris Hillman & Herb Pedersen", years: "1996–present", group: "hillman-pedersen" }
     ]
@@ -505,11 +506,10 @@
     released: "September 1980",
     label: "Capitol (SOO-12108)",
     producer: "Jerry Wexler, Barry Beckett",
-    length: "36:54",
     summary: [
       "By 1980 Gene Clark had effectively dropped out of McGuinn, Clark & Hillman, and Capitol was willing to try one more album with Roger McGuinn and Chris Hillman as a duo. The label paired them with R&B royalty — Jerry Wexler and Muscle Shoals keyboardist Barry Beckett — in the hope of a hit, with session players including guitarists Wayne Perkins and John Sambataro and percussionist Joe Lala.",
       "McGuinn and Hillman had written a dozen songs around a theme of entertainment, but Wexler threw out most of them and brought in outside material, including two Graham Parker songs and Rodney Crowell's \"Ain't No Money\". Only a handful of their own pieces survived, among them \"Entertainment\", \"King for a Night\" and \"Turn Your Radio On\", and McGuinn later grumbled that nothing on it sounded remotely like a hit.",
-      "Released in September 1980 to poor reviews, the album failed to chart, and both singles missed the Hot 100. A backstage incident with a Capitol executive in February 1981 ended the deal and the partnership. Heard today, it is a harder, more soulful record than its reputation suggests."
+      "Released in September 1980 to poor reviews, the album failed to chart. A backstage incident with a Capitol executive in February 1981 ended the deal and the partnership. Heard today, it is a harder, more soulful record than its reputation suggests."
     ],
     tracks: [
       { side: "A", n: 1, title: "Mean Streets", writers: "Chris Hillman, Douglas Foxworthy", length: "2:56" },
@@ -535,7 +535,7 @@
       { name: "Gregg Hamm", roles: "engineer" },
       { name: "Mary Beth McLemore", roles: "assistant engineer" }
     ],
-    notes: "Credited on the sleeve to McGuinn/Hillman. Singles: \"Turn Your Radio On\" and \"King for a Night\". Songwriting credits for the non-McGuinn/Hillman songs vary between sources."
+    notes: "Credited on the sleeve to McGuinn/Hillman. Singles included \"Turn Your Radio On\", \"King for a Night\" and \"Love Me Tonight\". Songwriting credits for the non-McGuinn/Hillman songs vary between sources."
   });
 
   // Chris Hillman — Morning Sky (1982)
@@ -1225,5 +1225,89 @@
       { name: "Ryan Ulyate", roles: "recording engineer" }
     ],
     notes: "The 2017 vinyl edition (Rounder 1166100250) carries the same twelve tracks."
+  });
+  B.groups["down-home-praise"] = {
+    name: "Down Home Praise",
+    type: "band",
+    years: "1983",
+    members: ["hillman"],
+    blurb: "Hillman played mandolin with this bluegrass gospel ensemble on its album for Maranatha! Music.",
+  };
+
+  B.albums.push({
+    id: "down-home-praise",
+    title: "Down Home Praise",
+    group: "down-home-praise",
+    year: 1983,
+    released: "1983",
+    studio: "Peace in the Valley, Arleta, California",
+    label: "Maranatha! Music (MM 0104)",
+    tracks: [
+      { side: "A", n: 1, title: "Any Day Now", length: "2:42" },
+      { side: "A", n: 2, title: "Rule Over My Soul", length: "2:59" },
+      { side: "A", n: 3, title: "On the Sea of Life", length: "2:00" },
+      { side: "A", n: 4, title: "To Be Like Jesus", length: "2:32" },
+      { side: "A", n: 5, title: "Church in the Wildwood", length: "3:12", lead: "Instrumental" },
+      { side: "A", n: 6, title: "Lead Me to Water", length: "3:39" },
+      { side: "B", n: 1, title: "Going to Live in Green Pastures", length: "3:29" },
+      { side: "B", n: 2, title: "Desert Song (Cloud by Day)", length: "3:55" },
+      { side: "B", n: 3, title: "Dancin’ with the Angels", length: "2:30" },
+      { side: "B", n: 4, title: "Where Could I Go", length: "2:54" },
+      { side: "B", n: 5, title: "Thou Art Worthy", length: "3:27" },
+    ],
+    personnel: [
+      { name: "Chris Hillman", member: "hillman", roles: "Mandolin" },
+      { name: "Steve Hill", roles: "Guitar" },
+      { name: "Dan McCorison", roles: "Guitar" },
+      { name: "Bernie Leadon", roles: "Banjo" },
+      { name: "Al Perkins", roles: "Banjo" },
+      { name: "David Mansfield", roles: "Fiddle" },
+      { name: "Jerry Scheff", roles: "Bass" },
+      { name: "Mel Durham", roles: "Bass" },
+    ],
+    notes: "Track order and timings follow the original LP. Personnel are from the Discography of Bluegrass Sound Recordings.",
+  });
+
+  B.groups["ever-call-ready"] = {
+    name: "Ever Call Ready",
+    type: "band",
+    years: "1985",
+    members: ["hillman"],
+    blurb: "Chris Hillman, Bernie Leadon, Al Perkins, David Mansfield and Jerry Scheff recorded bluegrass gospel for Maranatha! Music.",
+  };
+
+  B.albums.push({
+    id: "ever-call-ready",
+    title: "Ever Call Ready",
+    group: "ever-call-ready",
+    year: 1985,
+    released: "1985",
+    label: "Maranatha! Music",
+    producer: "Al Perkins",
+    summary: [
+      "Hillman and Bernie Leadon share most of the lead vocals on a set of bluegrass gospel songs. Al Perkins sings lead on “I’m Using My Bible for a Road Map,” and the band closes with Leon McAuliffe’s instrumental “Panhandle Rag.”",
+    ],
+    tracks: [
+      { side: "A", n: 1, title: "River of Jordan", writers: "Hazel Houser", length: "2:17", lead: "Bernie Leadon" },
+      { side: "A", n: 2, title: "I’ll Be No Stranger There", writers: "Traditional", length: "2:12", lead: "Chris Hillman" },
+      { side: "A", n: 3, title: "Don’t Let Them Take the Bible Out of Our Schoolrooms", writers: "George Donald McGraw", length: "3:30", lead: "Chris Hillman" },
+      { side: "A", n: 4, title: "God Loves His Children", writers: "Lester Flatt, Earl Scruggs", length: "3:00", lead: "Bernie Leadon" },
+      { side: "A", n: 5, title: "It’s Beginning to Rain", writers: "Bill Gaither, Gloria Gaither, Aaron Wilburn", length: "4:07", lead: "Chris Hillman" },
+      { side: "B", n: 1, title: "Livin’ in the Name of Love", writers: "Jim Rushing, Marshall Chapman", length: "2:17", lead: "Chris Hillman" },
+      { side: "B", n: 2, title: "Boat of Love", writers: "James W. Smith", length: "2:44", lead: "Bernie Leadon" },
+      { side: "B", n: 3, title: "Men Are So Busy", writers: "Hazel Houser", length: "4:12", lead: "Chris Hillman" },
+      { side: "B", n: 4, title: "I’m Using My Bible for a Road Map", writers: "Don Reno, C. Schroeder", length: "2:37", lead: "Al Perkins" },
+      { side: "B", n: 5, title: "Panhandle Rag", writers: "Leon McAuliffe", length: "2:40", lead: "Instrumental" },
+    ],
+    personnel: [
+      { name: "Chris Hillman", member: "hillman", roles: "Mandolin, guitar, vocals" },
+      { name: "Bernie Leadon", roles: "Guitar, banjo, vocals" },
+      { name: "Al Perkins", roles: "Resonator guitar, guitar, vocals; producer, remix" },
+      { name: "David Mansfield", roles: "Fiddle, electric guitar, mandolin" },
+      { name: "Jerry Scheff", roles: "Bass, vocals" },
+      { name: "Daryl Zachman", roles: "Engineer" },
+      { name: "Joe Bellamy", roles: "Engineer, remix" },
+    ],
+    notes: "Track order and timings follow the original Maranatha! LP. The Sierra CD reissue adds four tracks and changes the order.",
   });
 })(window.BYRDS);

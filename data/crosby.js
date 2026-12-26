@@ -30,10 +30,10 @@
   B.groups["csny"] = {
     name: "Crosby, Stills, Nash & Young",
     type: "band",
-    years: "1969–1970; reunions 1973–1974, 1988, 1999–2006",
+    years: "1969–1970; reunions 1973–1974, 1988, 1999–2006, 2013",
     blurb:
       "CSN with Neil Young added, first as a touring member and then as a full partner on the chart-topping Déjà Vu. " +
-      "The quartet proved as volatile as it was popular, reconvening only fitfully afterwards, for the 1974 stadium tour and for two later studio albums, American Dream and Looking Forward.",
+      "The quartet reconvened for the 1974 stadium tour and for two later studio albums, American Dream and Looking Forward. Their final shows together were at the 2013 Bridge School Benefit.",
     members: ["crosby"],
   };
 
@@ -79,7 +79,7 @@
       { name: "Les Baxter's Balladeers", years: "c. 1962–1963" },
       { name: "The Byrds", years: "1964–1967, 1973", group: "byrds" },
       { name: "Crosby, Stills & Nash", years: "1968–2016", group: "csn" },
-      { name: "Crosby, Stills, Nash & Young", years: "1969–1970; reunions 1973–1974, 1988, 1999–2006", group: "csny" },
+      { name: "Crosby, Stills, Nash & Young", years: "1969–1970; reunions 1973–1974, 1988, 1999–2006, 2013", group: "csny" },
       { name: "Crosby & Nash", years: "1971–2016", group: "crosby-nash" },
       { name: "CPR (Crosby, Pevar & Raymond)", years: "1996–2004", group: "cpr" },
       { name: "The Lighthouse Band (with Michael League, Becca Stevens and Michelle Willis)", years: "2016–2018" },

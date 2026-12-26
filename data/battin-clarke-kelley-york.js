@@ -85,7 +85,7 @@
   B.people["skip-battin"] = Object.assign(B.people["skip-battin"] || {}, {
     fullName: "Clyde Raybould Battin",
     born: "February 18, 1934, Gallipolis, Ohio",
-    died: "July 6, 2003, Salem, Oregon",
+    died: "July 6, 2003, Silverton, Oregon",
     instruments: "Bass, vocals, piano, guitar",
     summary: "The Byrds' last bassist, a rock-and-roll veteran a generation older than his bandmates whose quirky songs with Kim Fowley coloured the band's final years.",
     bio: [
@@ -169,6 +169,7 @@
       { name: "CRY (with Gene Clark and Pat Robinson)", years: "mid-1980s" },
       { name: "Family Tree (with Skip Battin, Ricky Mantoan and Beppe D'Angelo)", years: "1988" },
       { name: "John York (solo)", years: "1991–present", group: "john-york-solo" },
+      { name: "John York & Yukiko Matsuyama", years: "2003", group: "john-york-yukiko-matsuyama" },
       { name: "Barry McGuire & John York", years: "2008–present", group: "barry-mcguire-john-york" },
       { name: "The Jangle Brothers", years: "2010s" }
     ]
@@ -972,5 +973,97 @@
       { name: "John York", member: "john-york", roles: "Vocals, guitar" }
     ],
     notes: "Writers are given for well-known standards only; the album's own credits couldn't be checked. \"Acoustic EVE\" is taken to be a reworking of \"Eve of Destruction,\" which is an inference from the title."
+  });
+  B.groups["john-york-yukiko-matsuyama"] = {
+    name: "John York & Yukiko Matsuyama",
+    type: "duo",
+    years: "2003",
+    members: ["john-york"],
+    blurb: "John York’s twelve-string guitar meets Yukiko Matsuyama’s Japanese koto in an acoustic collaboration.",
+  };
+
+  B.albums.push({
+    id: "koto-york-matsuyama",
+    title: "Koto",
+    group: "john-york-yukiko-matsuyama",
+    year: 2003,
+    released: "2003",
+    label: "Global Recording Artists (2010 digital edition)",
+    summary: [
+      "Yukiko Matsuyama and John York pair koto and twelve-string guitar on a set that includes a version of the Beatles’ “Tomorrow Never Knows.” Matsuyama dates the album to 2003, and Global Recording Artists issued it digitally in 2010.",
+    ],
+    tracks: [
+      { n: 1, title: "Furusato", length: "5:11" },
+      { n: 2, title: "Tengu", length: "5:34" },
+      { n: 3, title: "Koto", length: "3:11" },
+      { n: 4, title: "Murasaki", length: "2:05" },
+      { n: 5, title: "Tomorrow Never Knows", writers: "John Lennon, Paul McCartney", length: "7:39" },
+      { n: 6, title: "Yoake", length: "3:58" },
+      { n: 7, title: "This Is the Day", length: "9:31" },
+      { n: 8, title: "Katen No Odori", length: "5:35" },
+      { n: 9, title: "Amanogawa", length: "5:48" },
+    ],
+    personnel: [
+      { name: "John York", member: "john-york", roles: "Twelve-string guitar" },
+      { name: "Yukiko Matsuyama", roles: "Koto" },
+    ],
+    notes: "Track timings follow the 2010 digital edition.",
+  });
+
+  B.albums.push({
+    id: "fanfare-for-2",
+    title: "Fanfare For 2",
+    group: "john-york-solo",
+    year: 2012,
+    released: "March 21, 2012 (digital edition)",
+    label: "Global Recording Artists",
+    summary: [
+      "York’s acoustic album features his twelve-string guitar and layered vocals. Alongside his own songs are Chris Darrow’s “Coyote” and the Four Tops’ “Reach Out (I’ll Be There).”",
+    ],
+    tracks: [
+      { n: 1, title: "Half Moon Bay", writers: "Michael Foley", length: "3:36" },
+      { n: 2, title: "Lone Wolf, No Club", writers: "John York", length: "3:57" },
+      { n: 3, title: "Together At The Time", writers: "Kim Fowley, John York", length: "3:25" },
+      { n: 4, title: "Red, White & Blue", writers: "John York", length: "2:17" },
+      { n: 5, title: "Coyote", writers: "Chris Darrow", length: "3:22" },
+      { n: 6, title: "I Feel It Now", writers: "John York", length: "3:33" },
+      { n: 7, title: "Sea Of Wine", writers: "John York", length: "4:37" },
+      { n: 8, title: "Wasn't That You", writers: "David Millard", length: "4:18" },
+      { n: 9, title: "You Just Love Cocaine", writers: "John York", length: "4:36" },
+      { n: 10, title: "Power Of Now", writers: "John York", length: "3:34" },
+      { n: 11, title: "Reach Out (I'll Be There)", writers: "Brian Holland, Lamont Dozier, Eddie Holland", length: "3:50" },
+      { n: 12, title: "Behind The Scenes", writers: "John York", length: "4:30" },
+      { n: 13, title: "Lucky & The Trash Angel", writers: "John York", length: "4:31" },
+      { n: 14, title: "Setup For Heartbreak (For Ruby)", writers: "John York", length: "4:23" },
+    ],
+    personnel: [
+      { name: "John York", member: "john-york", roles: "Vocals, twelve-string guitar" },
+    ],
+    notes: "The 14-track digital edition includes “Together At The Time,” which does not appear on the label’s CD track list.",
+  });
+
+  B.albums.push({
+    id: "not-quite-5",
+    title: "Not Quite 5",
+    group: "john-york-solo",
+    year: 2025,
+    released: "September 12, 2025",
+    label: "John York Folk Music",
+    length: "29 minutes (approx.)",
+    tracks: [
+      { n: 1, title: "Not Quite 5" },
+      { n: 2, title: "Wait Don’t Go" },
+      { n: 3, title: "If I Ever Go to Heaven" },
+      { n: 4, title: "Must Be Satisfied" },
+      { n: 5, title: "Real World" },
+      { n: 6, title: "Rich Guy Watch" },
+      { n: 7, title: "When I Said Please" },
+      { n: 8, title: "Rimpoche" },
+      { n: 9, title: "Long Time" },
+      { n: 10, title: "Anniversary" },
+    ],
+    personnel: [
+      { name: "John York", member: "john-york", roles: "Primary artist" },
+    ],
   });
 })(window.BYRDS);
